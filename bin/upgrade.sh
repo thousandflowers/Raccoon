@@ -640,7 +640,8 @@ _check_taps_preflight() {
 		[[ -z "$tap" ]] && continue
 		[[ "$tap" == homebrew/* ]] && continue
 		# brew tap-info line: "<tap>: Installed" then "Untrusted" underneath
-		if ! brew tap-info "$tap" 2>/dev/null | grep -qx "Untrusted"; then
+		local tap_info
+		if ! { tap_info=$(brew tap-info "$tap" 2>/dev/null) && grep -qx "Untrusted" <<<"$tap_info"; }; then
 			continue
 		fi
 		if [[ -t 0 ]]; then

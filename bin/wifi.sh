@@ -51,7 +51,7 @@ _active_link() {
 		ssid="$(printf '%s\n' "$summary" | sed -n 's/^[[:space:]]*SSID : //p' | head -1)"
 		[[ "$ssid" == "<redacted>" ]] && ssid=""
 	fi
-	if [[ -n "$ssid" ]] || printf '%s\n' "$summary" | grep -q 'LinkStatusActive : TRUE'; then
+	if [[ -n "$ssid" ]] || grep -q 'LinkStatusActive : TRUE' <<<"$summary"; then
 		up=true
 	fi
 	printf '%s\x1f%s\n' "$ssid" "$up"

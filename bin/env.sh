@@ -96,7 +96,7 @@ _env_duplicates() {
 	local seen="" dir
 	while IFS= read -r -d ':' dir; do
 		[[ -z "$dir" ]] && continue
-		if printf '%s' "$seen" | grep -qxF "$dir"; then
+		if grep -qxF "$dir" < <(printf '%s' "$seen"); then
 			printf '%s\n' "$dir"
 		else
 			seen+=$'\n'"$dir"
