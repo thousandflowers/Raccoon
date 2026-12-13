@@ -124,7 +124,7 @@ check_last_backup() {
 
 check_tm_exclusions() {
 	local excl_count=0
-	if mdfind "kMDItemFSLabel = 6" 2>/dev/null | head -1 | grep -q .; then
+	if [[ -n "$(mdfind "kMDItemFSLabel = 6" 2>/dev/null | head -1)" ]]; then
 		echo ""
 		echo "${GRAY}Exclusions (Spotlight-tagged)...${NC}"
 		while IFS= read -r excl_path; do

@@ -146,7 +146,7 @@ _vpns() {
 		local name state
 		name=$(printf '%s' "$line" | sed 's/.*"\(.*\)".*/\1/')
 		[[ -n "$name" ]] || continue
-		if printf '%s' "$line" | grep -qE '^\* *\(Connected\)'; then state=connected; else state=configured; fi
+		if grep -qE '^\* *\(Connected\)' <<<"$line"; then state=connected; else state=configured; fi
 		printf '%s\t%s\n' "$name" "$state"
 	done
 }
@@ -164,13 +164,13 @@ _proxies() {
 	sys=$(scutil --proxy 2>/dev/null || true)
 	local kind
 	for kind in HTTP HTTPS SOCKS FTP; do
-		if printf '%s\n' "$sys" | grep -qE "^ *${kind}Enable *: *1"; then
+		if grep -qE "^ *${kind}Enable *: *1" <<<"$sys"; then
 			printf 'system %s\t%s:%s\n' "$kind" \
 				"$(printf '%s\n' "$sys" | awk -v k="${kind}Proxy" '$1 == k {print $3}')" \
 				"$(printf '%s\n' "$sys" | awk -v k="${kind}Port" '$1 == k {print $3}')"
 		fi
 	done
-	if printf '%s\n' "$sys" | grep -qE '^ *ProxyAutoConfigEnable *: *1'; then
+	if grep -qE '^ *ProxyAutoConfigEnable *: *1' <<<"$sys"; then
 		printf 'system PAC\t%s\n' "$(printf '%s\n' "$sys" | awk '$1 == "ProxyAutoConfigURLString" {print $3}')"
 	fi
 }
