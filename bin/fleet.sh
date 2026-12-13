@@ -474,13 +474,13 @@ cmd_status() {
 		echo "No hosts configured."
 		return 0
 	fi
-	local i host port
+	local i host port reply
 	for i in $(seq 0 $((${#HOSTS[@]} - 1))); do
 		host="${HOSTS[$i]}"; port="${PORTS[$i]}"
 		local -a opts
 		opts=(-o ConnectTimeout=5 -o BatchMode=yes -o StrictHostKeyChecking=accept-new)
 		[[ -n "$port" ]] && opts+=(-p "$port")
-		if "${RACCOON_SSH:-ssh}" "${opts[@]}" "$host" "echo ok" 2>/dev/null | grep -q ok; then
+		if reply=$("${RACCOON_SSH:-ssh}" "${opts[@]}" "$host" "echo ok" 2>/dev/null) && [[ "$reply" == *ok* ]]; then
 			echo "  ${GREEN}✓${NC} $host"
 		else
 			echo "  ${RED}✗${NC} $host"

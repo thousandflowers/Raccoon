@@ -325,7 +325,7 @@ update_homebrew_catalog() {
 			remote_ver="${remote_ver%%:*}"
 			auto="$(echo "$match" | cut -f4)"
 
-			if echo "$brew_casks" | grep -qx "$token" 2>/dev/null; then
+			if grep -qx "$token" <<<"$brew_casks" 2>/dev/null; then
 				((skipped++)) || true
 				continue
 			fi
