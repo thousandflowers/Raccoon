@@ -12,13 +12,13 @@
 [![Release](https://img.shields.io/github/v/release/thousandflowers/Raccoon?sort=semver&color=blue)](https://github.com/thousandflowers/Raccoon/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-The CLI has zero runtime dependencies beyond macOS + git - Go is needed only to build the optional TUI. ~11,200 lines of shellcheck-clean Bash across 22 command scripts and their shared libraries, covered by 574 tests in 49 bats files. Runs on the system Bash (3.2 → 5.x) - no Homebrew required.
+The CLI has zero runtime dependencies beyond macOS + git - Go is needed only to build the optional TUI. ~11,200 lines of shellcheck-clean Bash across 22 command scripts and their shared libraries, covered by 579 tests in 49 bats files. Runs on the system Bash (3.2 → 5.x) - no Homebrew required.
 
 ---
 
 ## Why I built this
 
-It started as a PR to [Mole](https://github.com/tw93/Mole): a `mo update` that bumped brew, pip, npm, and gem in one shot. The maintainer liked it but declined it as out of scope.
+It started as a PR to [Mole](https://github.com/tw93/Mole): a `mo upgrade` that bumped brew, pip, npm, and nvm in one shot. The maintainer liked it but declined it as out of scope.
 
 So I merged it with the script I already ran on my sisters' Macs - disk space, open ports, startup items - and kept adding commands. It now writes client reports and audits a room of Macs over SSH, but it's still the same tool: just the things I needed.
 
@@ -436,7 +436,7 @@ Fair question for a tool that audits security and runs `sudo`. The honest answer
 - **Network calls are only the obvious ones:** `apps` fetches the Homebrew cask catalog and Sparkle appcasts to find updates; `audit --share` (opt-in only) uploads a report to GitHub; `fleet` connects over SSH to *your* hosts and uses Bonjour/ping on *your* LAN for `scan`; `upgrade` talks to the package managers you already use. Nothing leaves your machine unless you run one of those.
 - **`sudo` only when it's doing the work** - applying `audit --fix` changes or installing a cask - never just to look around.
 - **Reports redact secrets by default.** Every sharable format (`--json`, `--csv`, `--html`, `--report`, `--share`, and the fleet aggregate) scrubs passwords, keys, tokens, and IP/MAC addresses at a single choke point before anything is written - so a report is safe to hand over without hand-checking it first. The live on-screen summary still shows your own machine's real values. Pass `--no-redact` when you deliberately want them verbatim.
-- **Auditable.** ~11,200 lines of plain Bash across 22 command scripts and their shared libraries, `shellcheck -S warning` clean, covered by 574 tests in 49 bats files. Read any command in [`bin/`](bin/). Nothing else ships - the interactive TUI is built from source, not committed as a binary.
+- **Auditable.** ~11,200 lines of plain Bash across 22 command scripts and their shared libraries, `shellcheck -S warning` clean, covered by 579 tests in 49 bats files. Read any command in [`bin/`](bin/). Nothing else ships - the interactive TUI is built from source, not committed as a binary.
 
 ---
 
