@@ -1478,5 +1478,21 @@
   "homebrew-raccoon|2026-12-13": {
     "count": 0,
     "uniques": 0
+  },
+  "Raccoon|2026-12-14": {
+    "count": 19,
+    "uniques": 14
+  },
+  "Raccoon|2026-12-15": {
+    "count": 20,
+    "uniques": 10
+  },
+  "homebrew-raccoon|2026-12-14": {
+    "count": 0,
+    "uniques": 0
+  },
+  "homebrew-raccoon|2026-12-15": {
+    "count": 2,
+    "uniques": 2
   }
 }
