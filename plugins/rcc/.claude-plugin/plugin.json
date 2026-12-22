@@ -1,0 +1,14 @@
+{
+  "name": "rcc",
+  "displayName": "Raccoon",
+  "description": "Runs Raccoon's rcc on your Mac: a read-only security audit explained in plain words, fixes applied one at a time after you approve each command, and an HTML report saved to a file.",
+  "version": "0.1.0",
+  "author": {
+    "name": "thousandflowers",
+    "url": "https://github.com/thousandflowers"
+  },
+  "homepage": "https://github.com/thousandflowers/Raccoon",
+  "repository": "https://github.com/thousandflowers/Raccoon",
+  "license": "MIT",
+  "keywords": ["macos", "security-audit", "hardening", "cis", "fleet"]
+}
