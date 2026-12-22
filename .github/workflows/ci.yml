@@ -16,11 +16,26 @@ env:
 
 jobs:
   shellcheck:
-    runs-on: macos-latest
+    # Linux: it only reads the scripts, and this is a required check that used
+    # to wait for a macOS runner.
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
       - name: Install shellcheck
-        run: brew install shellcheck
+        # The release itself, at a fixed version: the one that comes with the
+        # runner changes whenever the image does.
+        env:
+          SHELLCHECK_VERSION: "v0.12.0"
+          SHELLCHECK_SHA256: "28827970d4166f58329182a0593f506ea54b40e34f18414ff43392baff9dc754"
+        run: |
+          archive="$RUNNER_TEMP/shellcheck.tar.xz"
+          curl -fsSL --retry 3 -o "$archive" \
+            "https://github.com/koalaman/shellcheck/releases/download/${SHELLCHECK_VERSION}/shellcheck-${SHELLCHECK_VERSION}.linux.x86_64.tar.xz"
+          echo "${SHELLCHECK_SHA256}  ${archive}" | sha256sum --check
+          tar -xJf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/shellcheck-${SHELLCHECK_VERSION}" >> "$GITHUB_PATH"
+      - name: Show the shellcheck version
+        run: shellcheck --version
       - name: Run shellcheck
         run: |
           # -S warning: SC1091 "not following" notes on $SCRIPT_DIR-based
@@ -37,7 +52,7 @@ jobs:
             completions/bash/rcc
 
   go-build:
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-go@v5
