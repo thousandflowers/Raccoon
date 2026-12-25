@@ -36,6 +36,7 @@ So I merged it with the script I already ran on my sisters' Macs - disk space, o
 - [Is it safe to pipe to `bash`?](#is-it-safe-to-pipe-to-bash)
 - [Go TUI](#go-tui)
 - [Raycast extension](#raycast-extension)
+- [Claude Code plugin](#claude-code-plugin)
 - [Shell completion](#shell-completion) · [Man page](#man-page) · [Project structure](#project-structure) · [Contributing](#contributing)
 
 ---
@@ -510,6 +511,24 @@ npm run dev
 Raycast picks it up while `npm run dev` is running. If `rcc` is not in a Homebrew location, point the extension at it: Raycast Settings → Extensions → Raccoon → **Raccoon CLI**.
 
 The extension ships no copy of Raccoon: it runs the `rcc` you installed, so the two never disagree about what your Mac looks like.
+
+## Claude Code plugin
+
+Ask "is my Mac secure?" in [Claude Code](https://claude.com/claude-code) and it runs the `rcc` you installed. In Claude Code:
+
+```
+/plugin marketplace add thousandflowers/Raccoon
+/plugin install rcc@raccoon
+```
+
+| Command | What it does |
+|---|---|
+| `/rcc:audit` | Read-only audit, with each finding explained |
+| `/rcc:harden` | Shows the exact command of each fix and asks before applying it |
+| `/rcc:report` | Saves the audit as an HTML file |
+| `/rcc:fleet-audit` | Audits the Macs in `fleet.conf`, after asking |
+
+It needs the CLI (`brew install thousandflowers/tap/rcc`), adds no service, and never uses `--share`. Claude reads the audit's output to explain it, so the findings become part of your conversation with Claude, with secrets redacted by `rcc` first.
 
 ## Shell completion
 
