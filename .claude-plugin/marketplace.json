@@ -1,0 +1,17 @@
+{
+  "name": "raccoon",
+  "description": "Audit and harden your Mac by asking, with the rcc you already have installed.",
+  "owner": {
+    "name": "thousandflowers",
+    "url": "https://github.com/thousandflowers"
+  },
+  "plugins": [
+    {
+      "name": "rcc",
+      "source": "./plugins/rcc",
+      "description": "Runs Raccoon's rcc on your Mac: a read-only security audit explained in plain words, fixes applied one at a time after you approve each command, and an HTML report saved to a file.",
+      "category": "security",
+      "tags": ["macos", "security-audit", "hardening", "cis", "fleet"]
+    }
+  ]
+}

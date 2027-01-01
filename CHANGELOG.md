@@ -3,6 +3,14 @@
 All notable changes to Raccoon are documented here.
 Format: [Keep a Changelog](https://keepachangelog.com) · Versioning: [SemVer](https://semver.org)
 
+## [Unreleased]
+
+### Added
+
+- **A Claude Code plugin that drives `rcc`** (#36): `/rcc:audit`, `/rcc:harden`,
+  `/rcc:report` and `/rcc:fleet-audit`. Hardening shows the exact command of each
+  fix and applies it only after a yes to that one.
+
 ## [1.0.4] - 2026-11-06
 
 ### Fixed
