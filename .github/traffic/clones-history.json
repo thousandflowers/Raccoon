@@ -1614,5 +1614,13 @@
   "homebrew-raccoon|2026-12-30": {
     "count": 1,
     "uniques": 1
+  },
+  "Raccoon|2026-12-31": {
+    "count": 15,
+    "uniques": 12
+  },
+  "homebrew-raccoon|2026-12-31": {
+    "count": 0,
+    "uniques": 0
   }
 }
